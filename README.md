@@ -6,6 +6,8 @@ The workflow is designed to improve the output quality by splitting the implemen
 
 Be aware that due to the high number of verification subagents, the token usage is higher in this setup.
 
+Only tested with Mistral Large 4, which, in comparison to other models, is not very strong at coding but quite strong at debugging. Therefore, the output quality benefits a lot from this workflow.
+
 ## Install
 
 Merge your default `.vibe` folder with this repo's `.vibe` folder **but replace the `AGENTS.md`** or make absolutely sure it does not conflict:
