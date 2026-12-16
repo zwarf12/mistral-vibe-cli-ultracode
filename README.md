@@ -18,7 +18,7 @@ The workflow is inspired by the **claude ultracode workflow** (the same orchestr
 
 ## One setup, two repos
 
-This repo is not standalone — it is the **agent half** of a two-repo setup. The companion repo **[mistral-vibe-cli-dockerized](https://github.com/<github-username>/mistral-vibe-cli-dockerized)** provides `install-mistral.sh`, which runs the Vibe CLI in Docker with one container per project. The two connect directly:
+This repo is not standalone — it is the **agent half** of a two-repo setup. The companion repo **[mistral-vibe-cli-dockerized](https://github.com/zwarf12/mistral-vibe-cli-dockerized)** provides `install-mistral.sh`, which runs the Vibe CLI in Docker with one container per project. The two connect directly:
 
 - The installer seeds a shared global `.vibe` (`~/.config/mistral-container/mistral/vibe/`) and each project's `.vibe` symlinks to it — drop this repo's `.vibe/` content there, or symlink a project's `.vibe` to this repo.
 - The installer writes a global `AGENTS.md` and mounts it read-only as `~/.vibe/AGENTS.md` in every container — this repo's `AGENTS.md` (with the subagent list) is exactly the file to install there, so ultracode is discovered inside the containers too.
