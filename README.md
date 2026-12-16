@@ -14,6 +14,14 @@ Multi-file tasks are split into subtasks that are researched and planned in para
 
 The workflow is inspired by the **claude ultracode workflow** (the same orchestrator-plus-subagents pattern originally built for Claude Code), ported to Mistral Vibe with the agent configs, hooks and `AGENTS.md` in this repo.
 
+## One setup, two repos
+
+This repo is not standalone — it is the **agent half** of a two-repo setup. The companion repo **[mistral-vibe-cli-dockerized](https://github.com/<github-username>/mistral-vibe-cli-dockerized)** provides `install-mistral.sh`, which runs the Vibe CLI in Docker with one container per project. The two connect directly:
+
+- The installer seeds a shared global `.vibe` (`~/.config/mistral-container/mistral/vibe/`) and each project's `.vibe` symlinks to it — drop this repo's `.vibe/` content there, or symlink a project's `.vibe` to this repo.
+- The installer writes a global `AGENTS.md` and mounts it read-only as `~/.vibe/AGENTS.md` in every container — this repo's `AGENTS.md` (with the subagent list) is exactly the file to install there, so ultracode is discovered inside the containers too.
+- The installer pins `VIBE_DEFAULT_AGENT=base`, matching `default_agent = "base"` in this repo's `.vibe/config.toml` — which is why the base agent must stay (see below).
+
 ## Repository layout
 
 ```
