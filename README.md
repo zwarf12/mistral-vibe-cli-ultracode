@@ -1,6 +1,10 @@
 # mistral-ultracode
 
-The **Ultracode** Vibe setup: a standalone, ready-to-use `.vibe/` configuration for [Mistral Vibe](https://mistral.ai) that adds an adversarial, multi-subagent coding workflow, plus the `AGENTS.md` that makes it discoverable.
+The **Ultracode** setup for Mistral Vibe: a standalone, ready-to-use `.vibe/` configuration for [Mistral Vibe](https://mistral.ai) that adds an adversarial, multi-subagent coding workflow, plus the `AGENTS.md` that makes it discoverable.
+
+The workflow is designed to improve the output quality by splitting the implementation and the verification into fresh contexts with different tasks. Each context usually stays small, which prevents context rot and forces the setup to double-check the implementation.
+
+Be aware that due to the high number of verification subagents, the token usage is higher in this setup.
 
 ## Install
 
@@ -35,7 +39,7 @@ request → classify → research → plan (approval gate) → implement → red
 
 Multi-file tasks are split into subtasks that are researched and planned in parallel, implemented strictly sequentially (never two `implement` agents at once, to avoid merge conflicts), and finished with a final integration review over the whole diff.
 
-> Tested in practice: a GNOME GTK4 app (UI + backend) was built in a single pass, without errors in the end, and with full GNOME UI guideline compatibility. In the same test scenario, Claude Opus 5.5 High Ultracode needed a second round just for the Flatpak to compile.
+> Tested in practice: a GNOME GTK4 app (UI + backend) was built in a single pass, without Flatpak or native build errors. It achieved full GNOME UI guideline compatibility. In the same test scenario, Claude Opus 5.5 High Ultracode needed a second round for Flatpak to compile and did not fully follow the GNOME UI guidelines. However, Claude was much faster in this test, taking only 3.5 hours while Mistral took 6 hours.
 
 The workflow is inspired by the **Claude Ultracode workflow** (the same orchestrator-plus-subagents pattern originally built for Claude Code), ported to Mistral Vibe with the agent configs, hooks and `AGENTS.md` in this repo.
 
