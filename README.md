@@ -39,7 +39,17 @@ request → classify → research → plan (approval gate) → implement → red
 
 Multi-file tasks are split into subtasks that are researched and planned in parallel, implemented strictly sequentially (never two `implement` agents at once, to avoid merge conflicts), and finished with a final integration review over the whole diff.
 
-> Tested in practice: a GNOME GTK4 app (UI + backend) was built in a single pass, without Flatpak or native build errors. It achieved full GNOME UI guideline compatibility. In the same test scenario, Claude Opus 5.5 High Ultracode needed a second round for Flatpak to compile and did not fully follow the GNOME UI guidelines. However, Claude was much faster in this test, taking only 3.5 hours while Mistral took 6 hours.
+### Advantages
+
+* Tested in practice: a GNOME GTK4 app (UI + backend) was built in a single pass, without Flatpak or native build errors. It achieved full GNOME UI guideline compatibility. In the same test scenario, Claude Opus 5.5 High Ultracode needed a second round for Flatpak to compile and did not fully follow the GNOME UI guidelines. However, Claude was much faster in this test, taking only 3.5 hours while Mistral took 6 hours.
+* Fully prompt and agent driven, flexible at runtime, your prompt can adjust the workflow dependent on your needs
+* Super simple setup path and easy to modify
+
+### Disadvantages
+
+* Structure not fixed. After a long session of implementing X asking to implement Y can cause the main agent to skip the workflow. This can be solved by adding "Use the ultracode workflow for this."
+* Can be token heavy, especially the reviewers sometimes do the same work multiple times.
+* In general not as robust as other "Ultracode" implementations which you might know from OpenCode
 
 The workflow is inspired by the **Claude Ultracode workflow** (the same orchestrator-plus-subagents pattern originally built for Claude Code), ported to Mistral Vibe with the agent configs, hooks and `AGENTS.md` in this repo.
 
