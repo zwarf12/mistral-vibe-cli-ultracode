@@ -1,6 +1,6 @@
 # mistral-ultracode
 
-The **ultracode** Vibe setup: a standalone, ready-to-use `.vibe/` configuration for [Mistral Vibe](https://mistral.ai) that adds an adversarial, multi-subagent coding workflow, plus the `AGENTS.md` that makes it discoverable.
+The **Ultracode** Vibe setup: a standalone, ready-to-use `.vibe/` configuration for [Mistral Vibe](https://mistral.ai) that adds an adversarial, multi-subagent coding workflow, plus the `AGENTS.md` that makes it discoverable.
 
 ## Install
 
@@ -23,11 +23,11 @@ vibe                # starts as the "base" agent (default_agent = "base")
 /agent ultracode    # switch to the adversarial multi-subagent workflow
 ```
 
-> **Already have a custom setup?** Check that your existing `AGENTS.md` does not conflict with the ultracode workflow before merging. This repo's `AGENTS.md` has an *Agent precedence* section: when a custom agent is active (`/agent ultracode`), that agent's instructions override AGENTS.md — so keep cross-cutting rules in `AGENTS.md` and let the agent configs own their workflow. If your current `AGENTS.md` contains workflow rules of its own, replace them with this file's version instead of keeping both.
+> **Already have a custom setup?** Check that your existing `AGENTS.md` does not conflict with the Ultracode workflow before merging. This repo's `AGENTS.md` has an *Agent precedence* section: when a custom agent is active (`/agent ultracode`), that agent's instructions override AGENTS.md — so keep cross-cutting rules in `AGENTS.md` and let the agent configs own their workflow. If your current `AGENTS.md` contains workflow rules of its own, replace them with this file's version instead of keeping both.
 
-## What is ultracode?
+## What is Ultracode?
 
-`ultracode` is a custom orchestrator agent. For every task it classifies the request (trivial / single / multiple), researches externally and locally, plans, and then delegates the actual work to named subagents — with red-team reviews and verification loops around every change:
+`Ultracode` is a custom orchestrator agent. For every task it classifies the request (trivial / single / multiple), researches externally and locally, plans, and then delegates the actual work to named subagents — with red-team reviews and verification loops around every change:
 
 ```
 request → classify → research → plan (approval gate) → implement → red-team ×3 → triage → fix loop → verify
@@ -37,12 +37,12 @@ Multi-file tasks are split into subtasks that are researched and planned in para
 
 > Tested in practice: a GNOME GTK4 app (UI + backend) was built in a single pass, without errors in the end, and with full GNOME UI guideline compatibility. In the same test scenario, Claude Opus 5.5 High Ultracode needed a second round just for the Flatpak to compile.
 
-The workflow is inspired by the **claude ultracode workflow** (the same orchestrator-plus-subagents pattern originally built for Claude Code), ported to Mistral Vibe with the agent configs, hooks and `AGENTS.md` in this repo.
+The workflow is inspired by the **Claude Ultracode workflow** (the same orchestrator-plus-subagents pattern originally built for Claude Code), ported to Mistral Vibe with the agent configs, hooks and `AGENTS.md` in this repo.
 
 ## Repository layout
 
 ```
-├── AGENTS.md                  ← required: declares the subagents so ultracode is used, not ignored
+├── AGENTS.md                  ← required: declares the subagents so Ultracode is used, not ignored
 └── .vibe/
     ├── config.toml            ← default_agent = "base"
     ├── hooks.toml             ← pre_tool guard hook (strict)
@@ -60,13 +60,13 @@ The workflow is inspired by the **claude ultracode workflow** (the same orchestr
 
 ## Why AGENTS.md is part of the setup
 
-Vibe has **no tool that lists subagents** — subagents are spawned by name via `agents.spawn({ config_name: ... })`, and the agent only knows the names that are written down somewhere it reads. The `AGENTS.md` in this repo was therefore adjusted: its *Available subagents* section explicitly names `research`, `planner`, `implement`, `redteam`, `verifier` and states that "the `ultracode` agent orchestrates them through the full workflow."
+Vibe has **no tool that lists subagents** — subagents are spawned by name via `agents.spawn({ config_name: ... })`, and the agent only knows the names that are written down somewhere it reads. The `AGENTS.md` in this repo was therefore adjusted: its *Available subagents* section explicitly names `research`, `planner`, `implement`, `redteam`, `verifier` and states that "the `Ultracode` agent orchestrates them through the full workflow."
 
-Without that adjustment, a session running under the default agent would not know these names exist and **ultracode would simply be ignored** — the workflow would never trigger. `AGENTS.md` applies to every agent and carries only cross-cutting rules (instruction hierarchy, environment, subagent list), so it is safe to keep at a repo root as a project-level `AGENTS.md`, or to install it as the user-level `~/.vibe/AGENTS.md`.
+Without that adjustment, a session running under the default agent would not know these names exist and **Ultracode would simply be ignored** — the workflow would never trigger. `AGENTS.md` applies to every agent and carries only cross-cutting rules (instruction hierarchy, environment, subagent list), so it is safe to keep at a repo root as a project-level `AGENTS.md`, or to install it as the user-level `~/.vibe/AGENTS.md`.
 
 ## Why the base agent is necessary
 
-`config.toml` sets `default_agent = "base"`. Every session therefore starts as the **base** agent, and `AGENTS.md` is read as the base agent's cross-cutting rules. That is exactly what makes the AGENTS.md adjustment effective: the base agent is the one that reads the subagent list and can hand over to `ultracode`. The base agent is also the sane fallback for everyday work — you switch to `ultracode` only when you want the adversarial pipeline. Removing `base.toml` (or changing the default) would break both the discoverability of ultracode and normal sessions, so **keep `base.toml` in the setup**.
+`config.toml` sets `default_agent = "base"`. Every session therefore starts as the **base** agent, and `AGENTS.md` is read as the base agent's cross-cutting rules. That is exactly what makes the AGENTS.md adjustment effective: the base agent is the one that reads the subagent list and can hand over to `Ultracode`. The base agent is also the sane fallback for everyday work — you switch to `Ultracode` only when you want the adversarial pipeline. Removing `base.toml` (or changing the default) would break both the discoverability of Ultracode and normal sessions, so **keep `base.toml` in the setup**.
 
 ## Optional companion repo
 
@@ -85,4 +85,4 @@ This repo is standalone. The companion repo **[mistral-vibe-cli-dockerized](http
 | `.vibe/agents/verifier.toml` | Read-only: disproves findings, runs builds/tests, PASS/FAIL verdicts |
 | `.vibe/hooks.toml` + `.vibe/hooks/guard_dangerous.py` | Strict `pre_tool` hook that denies destructive shell commands before they run |
 | `.vibe/config.toml` | `default_agent = "base"` |
-| `AGENTS.md` | Cross-cutting rules + the subagent list that makes ultracode discoverable |
+| `AGENTS.md` | Cross-cutting rules + the subagent list that makes Ultracode discoverable |
