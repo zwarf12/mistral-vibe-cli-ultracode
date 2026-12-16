@@ -8,7 +8,7 @@ Be aware that due to the high number of verification subagents, the token usage 
 
 ## Install
 
-Replace your default `.vibe` folder with this repo's — **especially the `AGENTS.md`**:
+Merge your default `.vibe` folder with this repo's `.vibe` folder **but replace the `AGENTS.md`** or make absolutely sure it does not conflict:
 
 ```bash
 # project-level: this repo's .vibe becomes the project's .vibe
