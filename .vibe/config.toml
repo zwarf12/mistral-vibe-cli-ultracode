@@ -1,8 +1,3 @@
 # Project config (shared across projects once .vibe symlinks to the global dir).
 default_agent = "base"
 
-[[mcp_servers]]
-name = "sculta"
-transport = "stdio"
-command = "npx"
-args = ["-y", "-p", "sculta-3d@0.4.7", "sculta-mcp"]
