@@ -1,7 +1,5 @@
 # mistral-ultracode
 
-GitHub: <https://github.com/zwarf12/mistral-vibe-cli-ultracode>
-
 The **ultracode** Vibe setup: a standalone, ready-to-use `.vibe/` configuration for [Mistral Vibe](https://mistral.ai) that adds an adversarial, multi-subagent coding workflow, plus the `AGENTS.md` that makes it discoverable.
 
 ## Install
