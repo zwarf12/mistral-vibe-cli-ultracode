@@ -35,6 +35,8 @@ request → classify → research → plan (approval gate) → implement → red
 
 Multi-file tasks are split into subtasks that are researched and planned in parallel, implemented strictly sequentially (never two `implement` agents at once, to avoid merge conflicts), and finished with a final integration review over the whole diff.
 
+> Tested in practice: a GNOME GTK4 app (UI + backend) was built in a single pass, without errors in the end, and with full GNOME UI guideline compatibility. In the same test scenario, Claude Opus 5.5 High Ultracode needed a second round just for the Flatpak to compile.
+
 The workflow is inspired by the **claude ultracode workflow** (the same orchestrator-plus-subagents pattern originally built for Claude Code), ported to Mistral Vibe with the agent configs, hooks and `AGENTS.md` in this repo.
 
 ## Repository layout
