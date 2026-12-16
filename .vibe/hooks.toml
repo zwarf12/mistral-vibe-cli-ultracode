@@ -1,0 +1,20 @@
+# Deterministic guard rails for the ultracode workflow.
+# pre_tool hooks run before every tool call; strict = true turns a hook
+# failure into a denial instead of failing open.
+
+[[hooks]]
+name = "guard-dangerous-commands"
+type = "pre_tool"
+match = "re:bash|process_start"
+strict = true
+command = "python3 .vibe/hooks/guard_dangerous.py"
+description = "Deny destructive shell commands (rm -rf /, mkfs, dd to /dev, DROP TABLE, force-push to protected branches, ...)"
+
+# Project-specific enforcement goes here, e.g. after every edit run your
+# formatter/linter and after each implement turn run the targeted tests:
+#
+# [[hooks]]
+# name = "test-after-implement"
+# type = "post_agent"
+# match = "implement"          # runs after the implement subagent's turn
+# command = "npm test"          # your project's test command
